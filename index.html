@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiConnect</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Menu LateraL */
+        .barralateral{
+            width: 250px;
+            background-color: #1e293b; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #334155;
+        }
+
+        .barralateral h1 {
+            color: #3b82f6; 
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            text-align: left;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .menu-btn.active {
+            background-color: #2563eb; 
+            color: white;
+        }
+
+        .menu-btn:hover:not(.active) {
+            background-color: #334155;
+        }
+
+        /* Área Principal*/
+        .main-content {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Cabeçalho Superior */
+        .header {
+            background-color: #1e293b;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .header input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background-color: #334155;
+            color: white;
+            width: 300px;
+        }
+
+        /* Área do Grid */
+        .dashboard-grid {
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        /* Cartões Gerais */
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* Área do Mapa  */
+        .map-section {
+            flex: 2; 
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background-color: #334155;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+
+        /* Área Lateral Direita */
+        .right-sidebar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Estatísticas Rápidas */
+        .stats-grid {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background-color: #334155;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .stat-box h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .stat-box p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="barralateral">
+        <h1>LogiConnect</h1>
+        <button class="menu-btn active">Dashboard</button>
+        <button class="menu-btn">Demandas</button>
+        <button class="menu-btn">Ofertas</button>
+        <button class="menu-btn">Minhas Ações</button>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="header">
+            <input type="text" placeholder="Pesquisar região, demanda...">
+            <div>
+                <span>Notificações</span> | <span>Perfil</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <section class="map-section card">
+                <h2>Mapa de Impacto em Tempo Real</h2>
+                <div class="map-placeholder">
+                    [ O mapa será carregado aqui no futuro ]
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>1.250</h3>
+                        <p>Demandas Ativas</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>830</h3>
+                        <p>Ofertas Disponíveis</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="right-sidebar">
+                <div class="card">
+                    <h3 style="color: #ef4444; margin-top: 0;">Demandas Urgentes</h3>
+                    <p style="font-size: 0.9rem; color: #cbd5e1;">ONG Infância e Luz - Frete para alimentos (SP)</p>
+                    <hr style="border-color: #334155;">
+                    <p style="font-size: 0.9rem; color: #cbd5e1;">Projeto Sol - Paletes Vazios (Campinas)</p>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-top: 0;">Filtros Rápidos</h3>
+                    <select style="width: 100%; padding: 8px; margin-bottom: 10px; background: #334155; color: white; border: none; border-radius: 4px;">
+                        <option>Região: São Paulo - SP</option>
+                    </select>
+                    <button style="width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">Filtrar</button>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+</body>
+</html>
+
